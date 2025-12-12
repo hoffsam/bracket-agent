@@ -15,7 +15,7 @@ function getConfiguredPairs(): string[] {
   const config = vscode.workspace.getConfiguration('bracketCommands');
   const pairs: any = config.get('pairs', DEFAULT_PAIRS);
   // ensure each entry is a 2‑char string
-  const valid = pairs.filter(p => typeof p === 'string' && p.length === 2);
+  const valid = (pairs as string[]).filter((p: string) => typeof p === 'string' && p.length === 2);
   return valid.length > 0 ? valid : DEFAULT_PAIRS;
 }
 
@@ -119,6 +119,7 @@ function findNearestPair(
  * commands declared in package.json and ties them to the relevant functions.
  */
 export function activate(context: any) {
+  console.log('Bracket Commands extension activating');
   // Helper to register wrap commands for specific bracket types
   function registerAddCommand(
     command: string,

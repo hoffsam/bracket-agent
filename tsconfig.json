@@ -1,13 +1,13 @@
 {
-  "compilerOptions": {
+ "compilerOptions": {
     "module": "commonjs",
-    "target": "es6",
+    "target": "es2019",
+    "lib": ["es2019", "dom"],
     "outDir": "out",
     "rootDir": "src",
-    "lib": ["es6"],
     "sourceMap": true,
-    "strict": false,
-    "skipLibCheck": true
+    "strict": true,
+    "types": ["vscode"]
   },
   "exclude": [
     "node_modules",

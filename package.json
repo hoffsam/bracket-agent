@@ -2,8 +2,8 @@
   "name": "bracket-commands",
   "displayName": "Bracket Commands",
   "description": "Adds commands to wrap text with various bracket types, cycle between them, and remove the nearest bracket pair.",
-  "version": "0.0.1",
-  "publisher": "user",
+  "version": "1.0.1",
+  "publisher": "Sammy",
   "engines": {
     "vscode": "^1.70.0"
   },
@@ -20,8 +20,8 @@
     "onCommand:bracketCommands.removeSquareBrackets",
     "onCommand:bracketCommands.removeCurlyBraces",
     "onCommand:bracketCommands.removeAngleBrackets",
-    "onCommand:bracketCommands.removeNearestAny"
-    ,"onCommand:bracketCommands.addAny"
+    "onCommand:bracketCommands.removeNearestAny",
+    "onCommand:bracketCommands.addAny"
   ],
   "main": "./out/extension.js",
   "scripts": {
@@ -34,26 +34,111 @@
   },
   "contributes": {
     "commands": [
-      { "command": "bracketCommands.addParentheses", "title": "Bracket Commands: Add Parentheses" },
-      { "command": "bracketCommands.addSquareBrackets", "title": "Bracket Commands: Add Square Brackets" },
-      { "command": "bracketCommands.addCurlyBraces", "title": "Bracket Commands: Add Curly Braces" },
-      { "command": "bracketCommands.addAngleBrackets", "title": "Bracket Commands: Add Angle Brackets" },
-      { "command": "bracketCommands.cycleBracket", "title": "Bracket Commands: Cycle Bracket Type" },
-      { "command": "bracketCommands.removeParentheses", "title": "Bracket Commands: Remove Parentheses" },
-      { "command": "bracketCommands.removeSquareBrackets", "title": "Bracket Commands: Remove Square Brackets" },
-      { "command": "bracketCommands.removeCurlyBraces", "title": "Bracket Commands: Remove Curly Braces" },
-      { "command": "bracketCommands.removeAngleBrackets", "title": "Bracket Commands: Remove Angle Brackets" },
-      { "command": "bracketCommands.removeNearestAny", "title": "Bracket Commands: Remove Nearest Bracket Pair" }
-      ,
-      { "command": "bracketCommands.addAny", "title": "Bracket Commands: Add Any Bracket" }
+      {
+        "command": "bracketCommands.addParentheses",
+        "title": "Bracket Commands: Add Parentheses"
+      },
+      {
+        "command": "bracketCommands.addSquareBrackets",
+        "title": "Bracket Commands: Add Square Brackets"
+      },
+      {
+        "command": "bracketCommands.addCurlyBraces",
+        "title": "Bracket Commands: Add Curly Braces"
+      },
+      {
+        "command": "bracketCommands.addAngleBrackets",
+        "title": "Bracket Commands: Add Angle Brackets"
+      },
+      {
+        "command": "bracketCommands.cycleBracket",
+        "title": "Bracket Commands: Cycle Bracket Type"
+      },
+      {
+        "command": "bracketCommands.removeParentheses",
+        "title": "Bracket Commands: Remove Parentheses"
+      },
+      {
+        "command": "bracketCommands.removeSquareBrackets",
+        "title": "Bracket Commands: Remove Square Brackets"
+      },
+      {
+        "command": "bracketCommands.removeCurlyBraces",
+        "title": "Bracket Commands: Remove Curly Braces"
+      },
+      {
+        "command": "bracketCommands.removeAngleBrackets",
+        "title": "Bracket Commands: Remove Angle Brackets"
+      },
+      {
+        "command": "bracketCommands.removeNearestAny",
+        "title": "Bracket Commands: Remove Nearest Bracket Pair"
+      },
+      {
+        "command": "bracketCommands.addAny",
+        "title": "Bracket Commands: Add Any Bracket"
+      }
     ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "bracketCommands.addParentheses",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.addSquareBrackets",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.addCurlyBraces",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.addAngleBrackets",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.cycleBracket",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.removeParentheses",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.removeSquareBrackets",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.removeCurlyBraces",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.removeAngleBrackets",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.removeNearestAny",
+          "when": "editorHasDocument && !editorReadonly"
+        },
+        {
+          "command": "bracketCommands.addAny",
+          "when": "editorHasDocument && !editorReadonly"
+        }
+      ]
+    },
     "configuration": {
       "title": "Bracket Commands",
       "properties": {
         "bracketCommands.pairs": {
           "type": "array",
           "description": "List of bracket pairs used by removeNearestAny and cycleBracket commands. Each item should be a two‑character string like '()', '{}', '[]', '<>'.",
-          "default": ["()", "[]", "{}", "<>"]
+          "default": [
+            "()",
+            "[]",
+            "{}",
+            "<>"
+          ]
         }
       }
     }
