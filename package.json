@@ -1,5 +1,5 @@
 {
-  "name": "bracket-commands",
+  "name": "vscode-bracket-commands",
   "displayName": "Bracket Commands",
   "description": "Adds commands to wrap text with various bracket types, cycle between them, and remove the nearest bracket pair.",
   "version": "1.0.1",
@@ -7,6 +7,23 @@
   "engines": {
     "vscode": "^1.70.0"
   },
+  "icon": "images/icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/hoffsam/vscode-bracket-commands.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hoffsam/vscode-bracket-commands/issues"
+  },
+  "homepage": "https://github.com/hoffsam/vscode-bracket-commands#readme",
+  "keywords": [
+    "brackets",
+    "wrap",
+    "surround",
+    "editing"
+  ],
+  "author": "Sammy",
   "categories": [
     "Other"
   ],
@@ -21,12 +38,14 @@
     "onCommand:bracketCommands.removeCurlyBraces",
     "onCommand:bracketCommands.removeAngleBrackets",
     "onCommand:bracketCommands.removeNearestAny",
-    "onCommand:bracketCommands.addAny"
+    "onCommand:bracketCommands.addAny",
+    "onStartupFinished"
   ],
   "main": "./out/extension.js",
   "scripts": {
     "compile": "tsc -p ./",
-    "watch": "tsc -watch -p ./"
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile"
   },
   "devDependencies": {
     "@types/vscode": "^1.70.0",
@@ -83,50 +102,118 @@
       "commandPalette": [
         {
           "command": "bracketCommands.addParentheses",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.addSquareBrackets",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.addCurlyBraces",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.addAngleBrackets",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.cycleBracket",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.removeParentheses",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.removeSquareBrackets",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.removeCurlyBraces",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.removeAngleBrackets",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.removeNearestAny",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         },
         {
           "command": "bracketCommands.addAny",
-          "when": "editorHasDocument && !editorReadonly"
+          "when": "!editorReadonly"
         }
       ]
     },
+    "keybindings": [
+      {
+        "command": "bracketCommands.addParentheses",
+        "key": "ctrl+alt+9",
+        "mac": "cmd+alt+9",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.addSquareBrackets",
+        "key": "ctrl+alt+[",
+        "mac": "cmd+alt+[",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.addCurlyBraces",
+        "key": "ctrl+alt+shift+[",
+        "mac": "cmd+alt+shift+[",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.addAngleBrackets",
+        "key": "ctrl+alt+shift+,",
+        "mac": "cmd+alt+shift+,",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.addAny",
+        "key": "ctrl+alt+a",
+        "mac": "cmd+alt+a",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.cycleBracket",
+        "key": "ctrl+alt+.",
+        "mac": "cmd+alt+.",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.removeParentheses",
+        "key": "ctrl+alt+0",
+        "mac": "cmd+alt+0",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.removeSquareBrackets",
+        "key": "ctrl+alt+]",
+        "mac": "cmd+alt+]",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.removeCurlyBraces",
+        "key": "ctrl+alt+shift+]",
+        "mac": "cmd+alt+shift+]",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.removeAngleBrackets",
+        "key": "ctrl+alt+shift+.",
+        "mac": "cmd+alt+shift+.",
+        "when": "editorTextFocus && !editorReadonly"
+      },
+      {
+        "command": "bracketCommands.removeNearestAny",
+        "key": "ctrl+alt+backspace",
+        "mac": "cmd+alt+backspace",
+        "when": "editorTextFocus && !editorReadonly"
+      }
+    ],
     "configuration": {
       "title": "Bracket Commands",
       "properties": {
